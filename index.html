@@ -285,5 +285,41 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script> 
+  <script>
+let deferredInstallPrompt = null;
+
+const installButton = document.getElementById("installBtn");
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+});
+
+async function installApp() {
+
+  if (window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true) {
+    alert("التطبيق مثبت بالفعل");
+    return;
+  }
+
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+
+    const choice = await deferredInstallPrompt.userChoice;
+
+    deferredInstallPrompt = null;
+
+    return;
+  }
+
+  alert("افتح قائمة Chrome واختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.");
+}
+
+window.addEventListener("appinstalled", () => {
+  installButton.textContent = "✓ التطبيق مثبت";
+  installButton.disabled = true;
+});
+  </script>
 </body>
 </html>
