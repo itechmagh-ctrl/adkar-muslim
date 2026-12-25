@@ -4,186 +4,291 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1264a3">
 <title>أذكار المسلم</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f3f6f5;
-  color:#183b35;
+* {
+  box-sizing: border-box;
 }
-header{
-  background:#176b58;
-  color:white;
-  text-align:center;
-  padding:25px 15px;
+
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: #f2f7fc;
+  color: #18344d;
 }
-header h1{margin:0 0 8px}
-header p{margin:0}
-main{max-width:700px;margin:auto;padding:18px}
-input{
-  width:100%;
-  padding:14px;
-  border:1px solid #cbd8d3;
-  border-radius:12px;
-  font-size:16px;
-  margin-bottom:15px;
+
+header {
+  background: linear-gradient(135deg,#07528c,#2189c9);
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+  border-radius: 0 0 25px 25px;
 }
-.categories{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
+
+header h1 {
+  margin: 0 0 10px;
+  font-size: 27px;
 }
-button{
-  border:0;
-  border-radius:12px;
-  padding:14px;
-  font-size:16px;
-  cursor:pointer;
+
+header p {
+  margin: 0;
+  font-size: 14px;
 }
-.category{
-  background:white;
-  color:#176b58;
-  border:1px solid #dce7e2;
+
+.container {
+  max-width: 700px;
+  margin: auto;
+  padding: 18px;
 }
-.category:active,.category.active{
-  background:#176b58;
-  color:white;
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+  margin-bottom: 22px;
 }
-#content{margin-top:20px}
-.card{
-  background:white;
-  border-radius:14px;
-  padding:18px;
-  margin-bottom:12px;
-  box-shadow:0 2px 7px #0000000c;
-  line-height:2;
+
+.categories button {
+  border: none;
+  background: white;
+  color: #1264a3;
+  padding: 17px 8px;
+  border-radius: 13px;
+  font-size: 15px;
+  font-weight: bold;
+  box-shadow: 0 2px 8px #00000010;
+  cursor: pointer;
 }
-.card p{font-size:19px}
-.count{color:#176b58;font-weight:bold}
-footer{text-align:center;padding:20px;color:#71817b}
+
+.categories button.active {
+  background: #1264a3;
+  color: white;
+}
+
+.section-title {
+  color: #1264a3;
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 3px 12px #0000000b;
+  border-right: 4px solid #2189c9;
+}
+
+.dhikr {
+  font-size: 18px;
+  line-height: 2;
+  margin-bottom: 15px;
+}
+
+.note {
+  color: #668096;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.count {
+  color: #1264a3;
+  font-weight: bold;
+}
+
+.done {
+  background: #1264a3;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 9px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.done:disabled {
+  background: #48a77c;
+}
+
+footer {
+  text-align: center;
+  color: #7890a3;
+  padding: 25px;
+  font-size: 13px;
+}
 </style>
 </head>
+
 <body>
 
 <header>
-  <h1>أذكار المسلم</h1>
-  <p>اذكر الله تطمئن القلوب</p>
+  <h1>🌙 أذكار المسلم</h1>
+  <p>طمأنينة للقلب وراحة للنفس بذكر الله</p>
 </header>
 
-<main>
-  <input id="search" type="search"
-  placeholder="ابحث عن ذكر..." oninput="searchAzkar()">
+<div class="container">
 
-  <div class="categories" id="categories"></div>
-  <section id="content">
-    <div class="card">اختر قسماً لعرض الأذكار.</div>
-  </section>
-</main>
+<div class="categories" id="categories">
+  <button class="active" onclick="showSection('morning',this)">☀️ أذكار الصباح</button>
+  <button onclick="showSection('evening',this)">🌅 أذكار المساء</button>
+  <button onclick="showSection('sleep',this)">🌙 أذكار النوم</button>
+  <button onclick="showSection('wake',this)">🌄 أذكار الاستيقاظ</button>
+  <button onclick="showSection('prayer',this)">🤲 بعد الصلاة</button>
+</div>
 
-<footer>تطبيق أذكار المسلم - النسخة التجريبية</footer>
+<h2 class="section-title" id="title">☀️ أذكار الصباح</h2>
+
+<div id="content"></div>
+
+</div>
+
+<footer>
+  تطبيق أذكار المسلم | صدقة جارية بإذن الله
+</footer>
 
 <script>
-const azkar = {
-"أذكار الصباح":[
-["أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.","مرة واحدة"],
-["اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.","مرة واحدة"],
-["رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً.","3 مرات"],
-["سبحان الله وبحمده.","100 مرة"]
-],
-"أذكار المساء":[
-["أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.","مرة واحدة"],
-["اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.","مرة واحدة"],
-["رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً.","3 مرات"],
-["سبحان الله وبحمده.","100 مرة"]
-],
-"أذكار النوم":[
-["باسمك اللهم أموت وأحيا.","مرة واحدة"],
-["اللهم قني عذابك يوم تبعث عبادك.","3 مرات"]
-],
-"أذكار الاستيقاظ":[
-["الحمد لله الذي أحيانا بعدما أماتنا وإليه النشور.","مرة واحدة"]
-],
-"دخول المسجد والخروج منه":[
-["اللهم افتح لي أبواب رحمتك.","عند الدخول"],
-["اللهم إني أسألك من فضلك.","عند الخروج"]
-],
-"دخول المنزل والخروج منه":[
-["بسم الله ولجنا، وبسم الله خرجنا، وعلى ربنا توكلنا.","عند الدخول"],
-["بسم الله، توكلت على الله، ولا حول ولا قوة إلا بالله.","عند الخروج"]
-],
-"الطعام والشراب":[
-["بسم الله.","قبل الطعام"],
-["الحمد لله الذي أطعمني هذا ورزقنيه من غير حول مني ولا قوة.","بعد الطعام"]
-],
-"الوضوء والصلاة":[
-["بسم الله.","عند بدء الوضوء"],
-["أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمداً عبده ورسوله.","بعد الوضوء"]
-],
-"أدعية متنوعة":[
-["ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.","دعاء"],
-["رب اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب.","دعاء"]
-]
+
+const sections = {
+
+morning: {
+title:"☀️ أذكار الصباح",
+items:[
+["أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير. رب أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده.",1],
+["اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.",1],
+["رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً.",3],
+["اللهم إني أصبحت أشهدك وأشهد حملة عرشك وملائكتك وجميع خلقك أنك أنت الله لا إله إلا أنت وحدك لا شريك لك وأن محمداً عبدك ورسولك.",4],
+["سيد الاستغفار: اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت.",1],
+["آية الكرسي: الله لا إله إلا هو الحي القيوم لا تأخذه سنة ولا نوم له ما في السماوات وما في الأرض...",1],
+["قل هو الله أحد، الله الصمد، لم يلد ولم يولد ولم يكن له كفواً أحد.",3],
+["قل أعوذ برب الفلق، من شر ما خلق، ومن شر غاسق إذا وقب، ومن شر النفاثات في العقد، ومن شر حاسد إذا حسد.",3],
+["قل أعوذ برب الناس، ملك الناس، إله الناس، من شر الوسواس الخناس، الذي يوسوس في صدور الناس، من الجنة والناس.",3]
+]},
+
+evening: {
+title:"🌅 أذكار المساء",
+items:[
+["أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.",1],
+["اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.",1],
+["رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً.",3],
+["سيد الاستغفار: اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت.",1],
+["آية الكرسي: الله لا إله إلا هو الحي القيوم لا تأخذه سنة ولا نوم له ما في السماوات وما في الأرض...",1],
+["قل هو الله أحد، الله الصمد، لم يلد ولم يولد ولم يكن له كفواً أحد.",3],
+["قل أعوذ برب الفلق، من شر ما خلق، ومن شر غاسق إذا وقب، ومن شر النفاثات في العقد، ومن شر حاسد إذا حسد.",3],
+["قل أعوذ برب الناس، ملك الناس، إله الناس، من شر الوسواس الخناس، الذي يوسوس في صدور الناس، من الجنة والناس.",3]
+]},
+
+sleep: {
+title:"🌙 أذكار النوم",
+items:[
+["باسمك اللهم أموت وأحيا.",1],
+["اللهم قني عذابك يوم تبعث عبادك.",3],
+["باسمك ربي وضعت جنبي وبك أرفعه، إن أمسكت نفسي فارحمها، وإن أرسلتها فاحفظها بما تحفظ به عبادك الصالحين.",1],
+["آية الكرسي.",1],
+["سورة الإخلاص والمعوذتان، ينفث في الكفين ويمسح بهما ما استطاع من جسده.",3],
+["سبحان الله.",33],
+["الحمد لله.",33],
+["الله أكبر.",34]
+]},
+
+wake: {
+title:"🌄 أذكار الاستيقاظ",
+items:[
+["الحمد لله الذي أحيانا بعدما أماتنا وإليه النشور.",1],
+["الحمد لله الذي عافاني في جسدي ورد علي روحي وأذن لي بذكره.",1]
+]},
+
+prayer: {
+title:"🤲 أذكار بعد الصلاة",
+items:[
+["أستغفر الله.",3],
+["اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام.",1],
+["سبحان الله.",33],
+["الحمد لله.",33],
+["الله أكبر.",33],
+["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.",1],
+["آية الكرسي.",1]
+]}
+
 };
 
-const categories = document.getElementById("categories");
-const content = document.getElementById("content");
+let currentSection = "morning";
+let progress = {};
 
-Object.keys(azkar).forEach((name,index)=>{
-  const btn=document.createElement("button");
-  btn.className="category";
-  btn.textContent=name;
-  btn.onclick=()=>{
-    document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
-    btn.classList.add("active");
-    showAzkar(name);
-  };
-  categories.appendChild(btn);
-});
+function showSection(section,button) {
+  currentSection = section;
 
-function showAzkar(name){
-  content.innerHTML="";
-  azkar[name].forEach(item=>{
-    const card=document.createElement("div");
-    card.className="card";
-    const p=document.createElement("p");
-    p.textContent=item[0];
-    const count=document.createElement("div");
-    count.className="count";
-    count.textContent="التكرار: "+item[1];
-    card.append(p,count);
+  document.querySelectorAll(".categories button")
+    .forEach(b=>b.classList.remove("active"));
+
+  button.classList.add("active");
+
+  document.getElementById("title").textContent =
+    sections[section].title;
+
+  render();
+}
+
+function render() {
+  const content = document.getElementById("content");
+  content.innerHTML = "";
+
+  sections[currentSection].items.forEach((item,index)=>{
+
+    const key = currentSection+"-"+index;
+    const total = item[1];
+
+    if(progress[key] === undefined) progress[key] = 0;
+
+    const finished = progress[key] >= total;
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const text = document.createElement("div");
+    text.className = "dhikr";
+    text.textContent = item[0];
+
+    const note = document.createElement("div");
+    note.className = "note";
+    note.textContent = "عدد المرات: "+total;
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const count = document.createElement("span");
+    count.className = "count";
+    count.textContent = progress[key]+" / "+total;
+
+    const button = document.createElement("button");
+    button.className = "done";
+    button.textContent = finished ? "✓ تم" : "تسبيح الذكر";
+
+    button.disabled = finished;
+
+    button.onclick = ()=>{
+      progress[key]++;
+      render();
+    };
+
+    actions.append(count,button);
+    card.append(text,note,actions);
     content.appendChild(card);
+
   });
 }
 
-function searchAzkar(){
-  const q=document.getElementById("search").value.trim();
-  content.innerHTML="";
-  if(!q){
-    content.innerHTML='<div class="card">اختر قسماً لعرض الأذكار.</div>';
-    return;
-  }
-  let found=0;
-  Object.entries(azkar).forEach(([name,items])=>{
-    items.forEach(item=>{
-      if(item[0].includes(q)||name.includes(q)){
-        found++;
-        const card=document.createElement("div");
-        card.className="card";
-        card.innerHTML="<strong>"+name+"</strong>";
-        const p=document.createElement("p");
-        p.textContent=item[0];
-        const count=document.createElement("div");
-        count.className="count";
-        count.textContent="التكرار: "+item[1];
-        card.append(p,count);
-        content.appendChild(card);
-      }
-    });
-  });
-  if(!found) content.innerHTML='<div class="card">لم يتم العثور على نتائج.</div>';
-}
+render();
+
 </script>
 </body>
 </html>
