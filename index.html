@@ -254,7 +254,77 @@ if(qibla) qibla.classList.add("hidden");
 
 document.getElementById("home").classList.remove("hidden");
 }
+let qiblaAngle = 0;
+let compassStarted = false;
 
+function openQibla(){
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("reader").classList.add("hidden");
+  document.getElementById("tasbih").classList.add("hidden");
+
+  document.getElementById("qibla").classList.remove("hidden");
+
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(position=>{
+      const lat = position.coords.latitude * Math.PI / 180;
+      const lon = position.coords.longitude * Math.PI / 180;
+      const kaabaLat = 21.422487 * Math.PI / 180;
+      const kaabaLon = 39.826206 * Math.PI / 180;
+
+      const y = Math.sin(kaabaLon-lon);
+      const x = Math.cos(lat)*Math.tan(kaabaLat)
+        - Math.sin(lat)*Math.cos(kaabaLon-lon);
+
+      qiblaAngle = (Math.atan2(y,x)*180/Math.PI+360)%360;
+
+      document.getElementById("qiblaDegree").textContent =
+        Math.round(qiblaAngle) + "°";
+
+      startCompass();
+    },()=>{
+      alert("يرجى السماح بالوصول إلى الموقع لتحديد القبلة");
+    });
+  }else{
+    alert("الموقع الجغرافي غير مدعوم في هذا المتصفح");
+  }
+}
+
+function startCompass(){
+  if(compassStarted) return;
+  compassStarted = true;
+
+  function rotateCompass(event){
+    let heading = event.webkitCompassHeading;
+
+    if(heading === undefined && event.alpha !== null){
+      heading = 360 - event.alpha;
+    }
+
+    if(heading !== undefined && heading !== null){
+      const rotation = qiblaAngle - heading;
+      document.getElementById("qiblaArrow").style.transform =
+        `rotate(${rotation}deg)`;
+    }
+  }
+
+  if(typeof DeviceOrientationEvent !== "undefined"){
+    if(typeof DeviceOrientationEvent.requestPermission === "function"){
+      DeviceOrientationEvent.requestPermission().then(permission=>{
+        if(permission === "granted"){
+          window.addEventListener("deviceorientation",rotateCompass);
+        }else{
+          alert("يجب السماح باستعمال البوصلة");
+        }
+      }).catch(()=>{
+        alert("تعذر تشغيل البوصلة");
+      });
+    }else{
+      window.addEventListener("deviceorientation",rotateCompass);
+    }
+  }else{
+    alert("البوصلة غير مدعومة في هذا الهاتف أو المتصفح");
+  }
+}
 let tasbihNumber=0,tasbihGoal=33;
 let tasbihType="سُبْحَانَ اللَّهِ";
 function loadTasbih(){
