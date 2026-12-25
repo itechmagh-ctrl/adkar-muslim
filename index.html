@@ -233,6 +233,31 @@ tasbihType=document.getElementById("tasbihType").value;
 document.getElementById("tasbihText").innerText=tasbihType;
 tasbihNumber=0;updateTasbih();
 }
+  // معالجة زر الرجوع الأصلي للهاتف
+(function () {
+  function addBackEntry() {
+    history.pushState({ adkarPage: true }, "", location.href);
+  }
+
+  // منع الخروج عند أول رجوع من الصفحات الداخلية
+  addBackEntry();
+
+  window.addEventListener("popstate", function () {
+    const reader = document.getElementById("reader");
+    const tasbih = document.getElementById("tasbih");
+
+    const readerOpen =
+      reader && !reader.classList.contains("hidden");
+
+    const tasbihOpen =
+      tasbih && !tasbih.classList.contains("hidden");
+
+    if (readerOpen || tasbihOpen) {
+      goHome();
+      addBackEntry();
+    }
+  });
+})();
 </script>
 </body>
 </html>
