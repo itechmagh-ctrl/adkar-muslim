@@ -248,6 +248,10 @@ function previous(){if(currentIndex>0){currentIndex--;currentCount=0;showDhikr()
 function goHome(){
 document.getElementById("reader").classList.add("hidden");
 document.getElementById("tasbih").classList.add("hidden");
+
+let qibla = document.getElementById("qibla");
+if(qibla) qibla.classList.add("hidden");
+
 document.getElementById("home").classList.remove("hidden");
 }
 
