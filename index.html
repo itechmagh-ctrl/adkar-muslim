@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0755a5">
+<link rel="manifest" href="./manifest.json">
 <title>أذكار المسلم</title>
 <style>
 *{box-sizing:border-box}
@@ -259,5 +260,12 @@ tasbihNumber=0;updateTasbih();
   });
 })();
 </script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
+</script> 
 </body>
 </html>
