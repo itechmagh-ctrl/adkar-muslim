@@ -1,0 +1,12 @@
+{
+  "name": "أذكار المسلم",
+  "short_name": "أذكاري",
+  "description": "تطبيق أذكار المسلم",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf4fc",
+  "theme_color": "#0755a5",
+  "lang": "ar",
+  "dir": "rtl"
+}
