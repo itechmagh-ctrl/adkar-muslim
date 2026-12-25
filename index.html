@@ -10,22 +10,25 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#edf4fc;color:#183957;font-family:Tahoma,Arial,sans-serif}
-header{background:linear-gradient(135deg,#063b79,#0878c9);color:white;text-align:center;padding:28px 12px;border-radius:0 0 25px 25px}
+header{position:relative;background:linear-gradient(135deg,#063b79,#0878c9);color:white;text-align:center;padding:58px 12px 28px;border-radius:0 0 25px 25px} 12px;border-radius:0 0 25px 25px}
 header h1{margin:0;font-size:27px}
 header p{margin:10px 0 0}
-  .install-btn{
+.install-btn{
 display:block;
-margin:18px auto 0;
-padding:12px 24px;
-border:2px solid white;
-border-radius:14px;
+position:absolute;
+top:10px;
+right:12px;
+margin:0;
+padding:7px 12px;
+border:1px solid white;
+border-radius:10px;
 background:white;
 color:#0755a5;
 font-family:inherit;
-font-size:16px;
+font-size:13px;
 font-weight:bold;
 cursor:pointer;
-  }
+}
 main{max-width:650px;margin:20px auto;padding:12px}
 h2{text-align:center;color:#0755a5}
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -49,6 +52,14 @@ footer{text-align:center;color:#64809b;padding:25px;font-size:14px}
 .tasbih-counter{width:175px;height:175px;border-radius:50%;font-size:38px;margin:22px auto;background:linear-gradient(135deg,#063b79,#0878c9);box-shadow:0 5px 15px #cbd9e8}
 .goal{font-size:16px;color:#526e89}
 @media(max-width:380px){.menu button{font-size:15px}.dhikr{font-size:19px}}
+</style>
+<script>
+if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) {
+  document.documentElement.classList.add("app-installed");
+}
+</script>
+<style>
+.app-installed #installBtn{display:none !important;}
 </style>
 </head>
 <body>
@@ -317,8 +328,7 @@ async function installApp() {
 }
 
 window.addEventListener("appinstalled", () => {
-  installButton.textContent = "✓ التطبيق مثبت";
-  installButton.disabled = true;
+  installButton.style.display = "none";
 });
   </script>
 </body>
