@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أذكار المسلم</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f6f5;
+  color:#183b35;
+}
+header{
+  background:#176b58;
+  color:white;
+  text-align:center;
+  padding:25px 15px;
+}
+header h1{margin:0 0 8px}
+header p{margin:0}
+main{max-width:700px;margin:auto;padding:18px}
+input{
+  width:100%;
+  padding:14px;
+  border:1px solid #cbd8d3;
+  border-radius:12px;
+  font-size:16px;
+  margin-bottom:15px;
+}
+.categories{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+button{
+  border:0;
+  border-radius:12px;
+  padding:14px;
+  font-size:16px;
+  cursor:pointer;
+}
+.category{
+  background:white;
+  color:#176b58;
+  border:1px solid #dce7e2;
+}
+.category:active,.category.active{
+  background:#176b58;
+  color:white;
+}
+#content{margin-top:20px}
+.card{
+  background:white;
+  border-radius:14px;
+  padding:18px;
+  margin-bottom:12px;
+  box-shadow:0 2px 7px #0000000c;
+  line-height:2;
+}
+.card p{font-size:19px}
+.count{color:#176b58;font-weight:bold}
+footer{text-align:center;padding:20px;color:#71817b}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>أذكار المسلم</h1>
+  <p>اذكر الله تطمئن القلوب</p>
+</header>
+
+<main>
+  <input id="search" type="search"
+  placeholder="ابحث عن ذكر..." oninput="searchAzkar()">
+
+  <div class="categories" id="categories"></div>
+  <section id="content">
+    <div class="card">اختر قسماً لعرض الأذكار.</div>
+  </section>
+</main>
+
+<footer>تطبيق أذكار المسلم - النسخة التجريبية</footer>
+
+<script>
+const azkar = {
+"أذكار الصباح":[
+["أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.","مرة واحدة"],
+["اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.","مرة واحدة"],
+["رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً.","3 مرات"],
+["سبحان الله وبحمده.","100 مرة"]
+],
+"أذكار المساء":[
+["أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.","مرة واحدة"],
+["اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.","مرة واحدة"],
+["رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً.","3 مرات"],
+["سبحان الله وبحمده.","100 مرة"]
+],
+"أذكار النوم":[
+["باسمك اللهم أموت وأحيا.","مرة واحدة"],
+["اللهم قني عذابك يوم تبعث عبادك.","3 مرات"]
+],
+"أذكار الاستيقاظ":[
+["الحمد لله الذي أحيانا بعدما أماتنا وإليه النشور.","مرة واحدة"]
+],
+"دخول المسجد والخروج منه":[
+["اللهم افتح لي أبواب رحمتك.","عند الدخول"],
+["اللهم إني أسألك من فضلك.","عند الخروج"]
+],
+"دخول المنزل والخروج منه":[
+["بسم الله ولجنا، وبسم الله خرجنا، وعلى ربنا توكلنا.","عند الدخول"],
+["بسم الله، توكلت على الله، ولا حول ولا قوة إلا بالله.","عند الخروج"]
+],
+"الطعام والشراب":[
+["بسم الله.","قبل الطعام"],
+["الحمد لله الذي أطعمني هذا ورزقنيه من غير حول مني ولا قوة.","بعد الطعام"]
+],
+"الوضوء والصلاة":[
+["بسم الله.","عند بدء الوضوء"],
+["أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمداً عبده ورسوله.","بعد الوضوء"]
+],
+"أدعية متنوعة":[
+["ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.","دعاء"],
+["رب اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب.","دعاء"]
+]
+};
+
+const categories = document.getElementById("categories");
+const content = document.getElementById("content");
+
+Object.keys(azkar).forEach((name,index)=>{
+  const btn=document.createElement("button");
+  btn.className="category";
+  btn.textContent=name;
+  btn.onclick=()=>{
+    document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    showAzkar(name);
+  };
+  categories.appendChild(btn);
+});
+
+function showAzkar(name){
+  content.innerHTML="";
+  azkar[name].forEach(item=>{
+    const card=document.createElement("div");
+    card.className="card";
+    const p=document.createElement("p");
+    p.textContent=item[0];
+    const count=document.createElement("div");
+    count.className="count";
+    count.textContent="التكرار: "+item[1];
+    card.append(p,count);
+    content.appendChild(card);
+  });
+}
+
+function searchAzkar(){
+  const q=document.getElementById("search").value.trim();
+  content.innerHTML="";
+  if(!q){
+    content.innerHTML='<div class="card">اختر قسماً لعرض الأذكار.</div>';
+    return;
+  }
+  let found=0;
+  Object.entries(azkar).forEach(([name,items])=>{
+    items.forEach(item=>{
+      if(item[0].includes(q)||name.includes(q)){
+        found++;
+        const card=document.createElement("div");
+        card.className="card";
+        card.innerHTML="<strong>"+name+"</strong>";
+        const p=document.createElement("p");
+        p.textContent=item[0];
+        const count=document.createElement("div");
+        count.className="count";
+        count.textContent="التكرار: "+item[1];
+        card.append(p,count);
+        content.appendChild(card);
+      }
+    });
+  });
+  if(!found) content.innerHTML='<div class="card">لم يتم العثور على نتائج.</div>';
+}
+</script>
+</body>
+</html>
