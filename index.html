@@ -110,7 +110,21 @@ header {
 <button onclick="openTasbih()">📿 السبحة الإلكترونية</button>
 </div>
 </section>
+<section id="qibla" class="card hidden">
+  <h2>🕋 اتجاه القبلة</h2>
+  <p>وجّه السهم نحو القبلة</p>
 
+  <div style="font-size:90px;text-align:center;margin:25px">
+    <span id="qiblaArrow" style="display:inline-block">⬆️</span>
+  </div>
+
+  <h3 style="text-align:center">
+    اتجاه القبلة: <span id="qiblaDegree">--</span>
+  </h3>
+
+  <button onclick="startCompass()">تفعيل البوصلة</button>
+  <button onclick="goHome()">العودة للرئيسية</button>
+</section>
 <section id="reader" class="card hidden">
 <h2 id="sectionTitle"></h2>
 <div id="number"></div>
