@@ -1,6 +1,7 @@
+
 const CACHE_NAME = "adkar-muslim-v2";
 
-const APP_FILES = [
+const FILES_TO_CACHE = [
   "./",
   "./index.html",
   "./manifest.json",
@@ -8,74 +9,51 @@ const APP_FILES = [
   "./icon-512.png"
 ];
 
-// تثبيت الملفات وحفظها
-self.addEventListener("install", event => {
+// تثبيت التطبيق وتخزين ملفاته
+self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_FILES))
-      .then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => {
+      return cache.addAll(FILES_TO_CACHE);
+    })
   );
+  self.skipWaiting();
 });
 
-// تفعيل النسخة الجديدة وحذف الكاش القديم الخاص بالتطبيق
-self.addEventListener("activate", event => {
+// حذف النسخ القديمة
+self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then(keys =>
+    caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter(key =>
-            key.startsWith("adkar-muslim-") &&
-            key !== CACHE_NAME
-          )
-          .map(key => caches.delete(key))
+          .filter((key) => key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
       )
-    ).then(() => self.clients.claim())
+    )
   );
+  self.clients.claim();
 });
 
-// تحميل الصفحات والملفات
-self.addEventListener("fetch", event => {
-  const request = event.request;
-
-  if (request.method !== "GET") return;
-
-  const url = new URL(request.url);
-
-  if (url.origin !== self.location.origin) return;
-
-  if (
-    request.mode === "navigate" ||
-    url.pathname.endsWith("/index.html") ||
-    url.pathname.endsWith("/manifest.json")
-  ) {
-    event.respondWith(
-      fetch(request)
-        .then(response => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME)
-              .then(cache => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() =>
-          caches.match(request)
-            .then(cached => cached || caches.match("./index.html"))
-        )
-    );
-    return;
-  }
+// تشغيل التطبيق دون إنترنت
+self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
 
   event.respondWith(
-    caches.match(request).then(cached =>
-      cached || fetch(request).then(response => {
-        if (response.ok) {
+    caches.match(event.request).then((cachedResponse) => {
+      if (cachedResponse) return cachedResponse;
+
+      return fetch(event.request).then((response) => {
+        if (response && response.ok) {
           const copy = response.clone();
-          caches.open(CACHE_NAME)
-            .then(cache => cache.put(request, copy));
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(event.request, copy);
+          });
         }
         return response;
-      })
-    )
+      }).catch(() => {
+        if (event.request.mode === "navigate") {
+          return caches.match("./index.html");
+        }
+      });
+    })
   );
 });
